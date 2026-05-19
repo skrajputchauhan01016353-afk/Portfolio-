@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shivam Chauhan — AI Web Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --card: #161616;
+    --accent: #00ff88;
+    --accent2: #00ccff;
+    --text: #f0f0f0;
+    --muted: #888;
+    --border: #222;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: -0.5px;
+  }
+
+  .logo span { color: var(--accent); }
+
+  nav ul {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+    font-weight: 500;
+  }
+
+  nav a:hover { color: var(--accent); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: #000 !important;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: 600 !important;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 40px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,255,136,0.08) 0%, transparent 70%);
+    top: 50%;
+    right: -100px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .hero-glow2 {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,204,255,0.06) 0%, transparent 70%);
+    bottom: -100px;
+    left: 100px;
+    pointer-events: none;
+  }
+
+  .available-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,255,136,0.1);
+    border: 1px solid rgba(0,255,136,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 0.8rem;
+    color: var(--accent);
+    margin-bottom: 32px;
+    font-weight: 500;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+  }
+
+  h1 .highlight {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    padding: 14px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,255,136,0.3);
+  }
+
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 14px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* STATS */
+  .stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* SECTION */
+  section {
+    padding: 100px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    max-width: 500px;
+    margin-bottom: 60px;
+    font-size: 1rem;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .service-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,255,136,0.04), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .service-card:hover::before { opacity: 1; }
+  .service-card:hover { border-color: rgba(0,255,136,0.3); transform: translateY(-4px); }
+
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+  }
+
+  .service-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .service-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .project-card:hover {
+    border-color: rgba(0,255,136,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .project-thumb {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .thumb-growth { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); }
+  .thumb-elearn { background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); }
+  .thumb-beauty { background: linear-gradient(135deg, #2d1b4e, #1a1033, #3d0c3e); }
+  .thumb-ecomm { background: linear-gradient(135deg, #0d1b2a, #1b263b, #415a77); }
+
+  .project-info {
+    padding: 24px;
+  }
+
+  .project-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .project-info h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .project-info p {
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin-bottom: 16px;
+  }
+
+  .project-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap 0.2s;
+  }
+
+  .project-link:hover { gap: 10px; }
+
+  /* TOOLS */
+  .tools-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .tool-chip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-size: 0.85rem;
+    color: var(--text);
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+
+  .tool-chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* WHY */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .why-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+  }
+
+  .why-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent);
+    opacity: 0.4;
+    margin-bottom: 12px;
+  }
+
+  .why-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .why-card p {
+    color: var(--muted);
+    font-size: 0.87rem;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 60px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-section::before {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,255,136,0.06) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .contact-section h2 {
+    margin-bottom: 16px;
+  }
+
+  .contact-section p {
+    color: var(--muted);
+    margin-bottom: 36px;
+    font-size: 1rem;
+  }
+
+  .contact-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-whatsapp {
+    background: #25d366;
+    color: #fff;
+    padding: 14px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-whatsapp:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(37,211,102,0.3);
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content > * {
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-content > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-content > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero-content > *:nth-child(4) { animation-delay: 0.4s; }
+  .hero-content > *:nth-child(5) { animation-delay: 0.5s; }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    nav ul { display: none; }
+    .hero { padding: 100px 20px 60px; }
+    section { padding: 60px 20px; }
+    .stats { gap: 28px; }
+    .contact-section { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">SC<span>.</span></div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#tools">Skills</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="available-badge">
+      <div class="dot"></div>
+      Available for freelance & full-time work
+    </div>
+    <h1>
+      I Build <span class="highlight">Premium</span><br>
+      Web Apps<br>
+      with AI
+    </h1>
+    <p class="hero-sub">
+      Hi, I'm <strong>Shivam Chauhan</strong> — a self-taught web developer from Hyderabad. I use AI tools to build fast, powerful, and beautiful websites & web apps for businesses.
+    </p>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn-primary">View My Work →</a>
+      <a href="#contact" class="btn-outline">Let's Talk</a>
+    </div>
+    <div class="stats">
+      <div>
+        <div class="stat-num">20+</div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div>
+        <div class="stat-num">3-5</div>
+        <div class="stat-label">Days Delivery</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-tag">What I Do</div>
+  <h2>Services I Offer</h2>
+  <p class="section-desc">From simple business websites to complex web apps — I build it all, fast and affordable.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🎓</div>
+      <h3>E-Learning Platforms</h3>
+      <p>Full-featured online learning apps with student dashboard, video lessons, quiz system, and payment integration.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🛒</div>
+      <h3>E-Commerce Stores</h3>
+      <p>Complete online stores with product listings, cart, payment gateway, and admin panel.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💼</div>
+      <h3>Business Websites</h3>
+      <p>Professional, high-converting websites for local businesses, consultants, and startups.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🤖</div>
+      <h3>AI-Powered Web Apps</h3>
+      <p>Custom web applications built using cutting-edge AI tools — faster delivery, premium quality.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💅</div>
+      <h3>Beauty & Salon Sites</h3>
+      <p>Booking websites for parlours and salons with appointment system and service showcase.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📱</div>
+      <h3>Mobile-First Design</h3>
+      <p>All projects are fully responsive and optimized for mobile, tablet, and desktop.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-tag">My Work</div>
+  <h2>Live Projects</h2>
+  <p class="section-desc">Real websites built and delivered for real clients.</p>
+
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-thumb thumb-growth">🚀</div>
+      <div class="project-info">
+        <div class="project-tag">Business / Consulting</div>
+        <h3>100xGrowth</h3>
+        <p>Business growth consulting website with strategy services, WhatsApp CTA, and conversion-focused design.</p>
+        <a href="https://100xgrowth.online" target="_blank" class="project-link">Visit Live Site →</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb thumb-elearn">🎨</div>
+      <div class="project-info">
+        <div class="project-tag">AI / Portfolio</div>
+        <h3>AIMM Portfolio</h3>
+        <p>Modern AI-powered portfolio web app with dynamic content, smooth animations, and professional design.</p>
+        <a href="https://chauhanshivam5794-stack.github.io/AIMM-portfolio-/" target="_blank" class="project-link">Visit Live Site →</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb thumb-beauty">👟</div>
+      <div class="project-info">
+        <div class="project-tag">Fashion / E-Commerce</div>
+        <h3>Shues Brand</h3>
+        <p>Premium footwear brand website with product showcase, modern UI, and brand storytelling.</p>
+        <a href="https://chauhanshivam5794-stack.github.io/Shues-brand/" target="_blank" class="project-link">Visit Live Site →</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb" style="background: linear-gradient(135deg, #1a0a2e, #2d1b4e, #4a0a3e); height:180px; display:flex; align-items:center; justify-content:center; font-size:3rem;">💄</div>
+      <div class="project-info">
+        <div class="project-tag">Beauty / Branding</div>
+        <h3>Loreal Brand Site</h3>
+        <p>Luxury beauty brand website with elegant design, product gallery, and premium visual experience.</p>
+        <a href="https://chauhanshivam5794-stack.github.io/Loreal-/" target="_blank" class="project-link">Visit Live Site →</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb thumb-ecomm">🛍️</div>
+      <div class="project-info">
+        <div class="project-tag">E-Commerce</div>
+        <h3>The Dark Seller</h3>
+        <p>E-commerce store with product listings, modern UI, and complete shopping experience.</p>
+        <a href="https://thedarkseller.shop" target="_blank" class="project-link">Visit Live Site →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="section-tag">My Arsenal</div>
+  <h2>Tools & Skills</h2>
+  <p class="section-desc">I use the latest AI tools and web technologies to deliver premium work fast.</p>
+  <div class="tools-grid">
+    <span class="tool-chip">⚡ Cursor AI</span>
+    <span class="tool-chip">🤖 Claude (Anthropic)</span>
+    <span class="tool-chip">🔧 Bolt.new</span>
+    <span class="tool-chip">🌐 HTML / CSS</span>
+    <span class="tool-chip">💛 JavaScript</span>
+    <span class="tool-chip">⚛️ React</span>
+    <span class="tool-chip">▲ Next.js</span>
+    <span class="tool-chip">🐍 Python</span>
+    <span class="tool-chip">🗄️ Backend Development</span>
+    <span class="tool-chip">🔌 API Integration</span>
+    <span class="tool-chip">💳 Payment Gateway</span>
+    <span class="tool-chip">🔐 Auth & Login System</span>
+    <span class="tool-chip">📊 Admin Dashboard</span>
+    <span class="tool-chip">📱 Responsive Design</span>
+    <span class="tool-chip">🛒 E-Commerce</span>
+    <span class="tool-chip">🎓 E-Learning Apps</span>
+    <span class="tool-chip">🚀 Fast Delivery</span>
+  </div>
+</section>
+
+<!-- WHY ME -->
+<section>
+  <div class="section-tag">Why Choose Me</div>
+  <h2>What Makes Me Different</h2>
+  <p class="section-desc">Not just a developer — a problem solver who delivers results.</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <h3>AI-Powered Speed</h3>
+      <p>I use latest AI tools to deliver in 3-5 days what others take weeks to build.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <h3>Real Experience</h3>
+      <p>I've built and sold complete web apps — not just practice projects.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <h3>Business-First</h3>
+      <p>I don't just build websites — I build tools that help businesses grow.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <h3>Affordable</h3>
+      <p>Premium quality at startup-friendly prices. No hidden charges.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-section">
+    <div class="section-tag" style="margin-bottom:16px;">Let's Work Together</div>
+    <h2>Ready to Build Something?</h2>
+    <p>Got a project in mind? I'm available for freelance work and full-time opportunities.<br>Let's talk about how I can help your business grow online.</p>
+    <div class="contact-buttons">
+      <a href="https://wa.me/918858166635" target="_blank" class="btn-whatsapp">
+        💬 WhatsApp Me
+      </a>
+      <a href="mailto:chauhanshivam5794@gmail.com" class="btn-outline">
+        📧 Send Email
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Shivam Chauhan · Built with AI · Hyderabad, India</p>
+</footer>
+
+</body>
+</html>
